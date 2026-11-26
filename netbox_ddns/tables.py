@@ -35,7 +35,7 @@ class ReverseZoneTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = ReverseZone
-        fields = ("id", "name", "prefix", "server", "ttl")
+        fields = ("id", "name", "prefix", "server", "ttl", "skip_delegation_check")
 
 
 class ZoneTable(NetBoxTable):
@@ -44,7 +44,7 @@ class ZoneTable(NetBoxTable):
 
     class Meta(NetBoxTable.Meta):
         model = Zone
-        fields = ("id", "name", "server", "ttl")
+        fields = ("id", "name", "server", "ttl", "skip_delegation_check")
 
 
 class ServerTable(NetBoxTable):

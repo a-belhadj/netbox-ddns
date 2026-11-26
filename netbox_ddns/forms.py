@@ -10,13 +10,13 @@ from utilities.forms.rendering import FieldSet
 class ReverseZoneForm(NetBoxModelForm):
     class Meta:
         model = ReverseZone
-        fields = ('prefix', 'name', 'ttl', 'server')
+        fields = ('prefix', 'name', 'ttl', 'server', 'skip_delegation_check')
 
 
 class ZoneForm(NetBoxModelForm):
     class Meta:
         model = Zone
-        fields = ('name', 'ttl', 'server')
+        fields = ('name', 'ttl', 'server', 'skip_delegation_check')
 
 
 class ZoneBulkEditForm(NetBoxModelBulkEditForm):

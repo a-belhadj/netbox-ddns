@@ -171,6 +171,16 @@ class Zone(NetBoxModel):
         verbose_name=_('DDNS Server'),
         on_delete=models.PROTECT,
     )
+    skip_delegation_check = models.BooleanField(
+        verbose_name=_('skip delegation check'),
+        default=False,
+        help_text=_(
+            "This zone's server is authoritative even though the parent "
+            "zone has not delegated it (no NS record). Skip the SOA/"
+            "delegation check and always send DNS updates to this zone's "
+            "server."
+        ),
+    )
 
     objects = ZoneQuerySet.as_manager()
 
@@ -244,6 +254,16 @@ class ReverseZone(NetBoxModel):
         to=Server,
         verbose_name=_('DDNS Server'),
         on_delete=models.PROTECT,
+    )
+    skip_delegation_check = models.BooleanField(
+        verbose_name=_('skip delegation check'),
+        default=False,
+        help_text=_(
+            "This zone's server is authoritative even though the parent "
+            "zone has not delegated it (no NS record). Skip the SOA/"
+            "delegation check and always send DNS updates to this zone's "
+            "server."
+        ),
     )
 
     objects = ReverseZoneQuerySet.as_manager()

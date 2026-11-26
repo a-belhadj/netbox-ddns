@@ -27,6 +27,16 @@
                             </a>
                         </td>
                     </tr>
+                    <tr>
+                        <th scope="row">Skip delegation check</th>
+                        <td>
+                            {% if object.skip_delegation_check %}
+                                <span class="text-success"><i class="mdi mdi-check-bold"></i> Yes</span>
+                            {% else %}
+                                <span class="text-muted"><i class="mdi mdi-close"></i> No</span>
+                            {% endif %}
+                        </td>
+                    </tr>
                 </table>
             </div>
             <div class="card">

@@ -37,10 +37,10 @@ class ServerSerializer(NetBoxModelSerializer):
 class ZoneSerializer(NetBoxModelSerializer):
     class Meta:
         model = Zone
-        fields = ("id", "name", "ttl", "server")
+        fields = ("id", "name", "ttl", "server", "skip_delegation_check")
 
 
 class ReverseZoneSerializer(NetBoxModelSerializer):
     class Meta:
         model = ReverseZone
-        fields = ("name", "prefix", "ttl", "server")
+        fields = ("name", "prefix", "ttl", "server", "skip_delegation_check")

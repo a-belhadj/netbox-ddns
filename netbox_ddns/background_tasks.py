@@ -47,10 +47,16 @@ def create_forward(dns_name: str, address: ip.IPAddress, status: Optional[DNSSta
     if zone:
         logger.debug(f"Found zone {zone.name} for {dns_name}")
 
-        # Check the SOA, we don't want to write to a parent zone if it has delegated authority
-        soa = get_soa(zone.name)
+        # Check the SOA, we don't want to write to a parent zone if it has delegated authority,
+        # unless the zone is explicitly marked as authoritative despite the missing delegation.
+        if zone.skip_delegation_check:
+            soa_ok = True
+        else:
+            soa = get_soa(zone.name)
+            soa_ok = (soa == zone.name)
+
         protocol = zone.server.protocol
-        if soa == zone.name:
+        if soa_ok:
             record_type = 'A' if address.version == 4 else 'AAAA'
             update = zone.server.create_update(zone.name)
             update.add(
@@ -84,10 +90,16 @@ def delete_forward(dns_name: str, address: ip.IPAddress, status: Optional[DNSSta
     if zone:
         logger.debug(f"Found zone {zone.name} for {dns_name}")
 
-        # Check the SOA, we don't want to write to a parent zone if it has delegated authority
-        soa = get_soa(zone.name)
+        # Check the SOA, we don't want to write to a parent zone if it has delegated authority,
+        # unless the zone is explicitly marked as authoritative despite the missing delegation.
+        if zone.skip_delegation_check:
+            soa_ok = True
+        else:
+            soa = get_soa(zone.name)
+            soa_ok = (soa == zone.name)
+
         protocol = zone.server.protocol
-        if soa == zone.name:
+        if soa_ok:
             record_type = 'A' if address.version == 4 else 'AAAA'
             update = zone.server.create_update(zone.name)
             update.delete(
@@ -121,10 +133,16 @@ def create_reverse(dns_name: str, address: ip.IPAddress, status: Optional[DNSSta
         record_name = zone.record_name(address)
         logger.debug(f"Found zone {zone.name} for {record_name}")
 
-        # Check the SOA, we don't want to write to a parent zone if it has delegated authority
-        soa = get_soa(record_name)
+        # Check the SOA, we don't want to write to a parent zone if it has delegated authority,
+        # unless the zone is explicitly marked as authoritative despite the missing delegation.
+        if zone.skip_delegation_check:
+            soa_ok = True
+        else:
+            soa = get_soa(record_name)
+            soa_ok = (soa == zone.name)
+
         protocol = zone.server.protocol
-        if soa == zone.name:
+        if soa_ok:
             update = zone.server.create_update(zone.name)
             update.add(
                 record_name,
@@ -158,10 +176,16 @@ def delete_reverse(dns_name: str, address: ip.IPAddress, status: Optional[DNSSta
         record_name = zone.record_name(address)
         logger.debug(f"Found zone {zone.name} for {record_name}")
 
-        # Check the SOA, we don't want to write to a parent zone if it has delegated authority
-        soa = get_soa(record_name)
+        # Check the SOA, we don't want to write to a parent zone if it has delegated authority,
+        # unless the zone is explicitly marked as authoritative despite the missing delegation.
+        if zone.skip_delegation_check:
+            soa_ok = True
+        else:
+            soa = get_soa(record_name)
+            soa_ok = (soa == zone.name)
+
         protocol = zone.server.protocol
-        if soa == zone.name:
+        if soa_ok:
             update = zone.server.create_update(zone.name)
             update.delete(
                 record_name,
